@@ -5932,6 +5932,9 @@
 
     function generateRoundOf16() {
       if (playoffSeeds.length === 8) return playoffSeeds.map(match => ({ ...match }));
+      if (Array.isArray(OCTAVOS_CLAUSURA_2026) && OCTAVOS_CLAUSURA_2026.length === 8) {
+        return OCTAVOS_CLAUSURA_2026.map(({ home, away }) => ({ home, away }));
+      }
       const tables = calculateLigaTables();
       const zoneA = tables['Zona A'];
       const zoneB = tables['Zona B'];
@@ -6075,8 +6078,10 @@
         ...round,
         matches: round.matches.map(match => {
           const result = getPlayoffResult(match.stage, match.index, match.home, match.away);
-          const date = result.date || '';
-          const time = result.time || '';
+          const officialSeed = round.stage === 'octavos' ? OCTAVOS_CLAUSURA_2026[match.index] : null;
+          const hasOfficialSeed = officialSeed && officialSeed.home === match.home && officialSeed.away === match.away;
+          const date = result.date || (hasOfficialSeed ? officialSeed.date : '') || '';
+          const time = result.time || (hasOfficialSeed ? officialSeed.time : '') || '';
           return {
             ...match,
             group: PLAYOFF_STAGE_LABELS[match.stage],

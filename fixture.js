@@ -446,6 +446,22 @@ const FIXTURE_CLAUSURA_2026 = Object.freeze(
   }))
 );
 
+// Cruces y programación oficial de Octavos de Final del Clausura 2026,
+// confirmados por la Liga Profesional. Se usan tal cual (en vez de recalcular
+// desde la tabla) porque el desempate de la app no coincide con el que aplicó
+// la Liga en los empates de puntos de Zona A (Independiente/Newell's) y
+// Zona B (River Plate/Barracas Central).
+const OCTAVOS_CLAUSURA_2026 = Object.freeze([
+  { home: 'Instituto', away: 'Huracán', date: '22/11/2026', time: '22:00' },
+  { home: 'Rosario Central', away: 'Gimnasia de Mendoza', date: '22/11/2026', time: '16:00' },
+  { home: 'Boca Juniors', away: 'Independiente Rivadavia', date: '25/11/2026', time: '21:00' },
+  { home: 'Argentinos Juniors', away: 'Independiente', date: '21/11/2026', time: '17:00' },
+  { home: 'Vélez Sarsfield', away: 'Belgrano', date: '20/11/2026', time: '20:00' },
+  { home: 'Gimnasia de La Plata', away: "Newell's Old Boys", date: '23/11/2026', time: '17:00' },
+  { home: 'Defensa y Justicia', away: 'Barracas Central', date: '21/11/2026', time: '15:00' },
+  { home: 'River Plate', away: 'Lanús', date: '22/11/2026', time: '19:00' }
+]);
+
 function buildKickoffFromDateAndTime(dateText, timeText) {
   const [day, month, year] = String(dateText || '').split('/').map(Number);
   const time = String(timeText || '').trim();
@@ -489,4 +505,5 @@ window.EQUIPOS_LIGA_AFA = EQUIPOS_LIGA_AFA;
 window.FIXTURE_APERTURA_2026 = FIXTURE_APERTURA_2026;
 window.FIXTURE_CLAUSURA_2026 = FIXTURE_CLAUSURA_2026;
 window.PROGRAMACION_CLAUSURA_2026 = PROGRAMACION_CLAUSURA_2026;
+window.OCTAVOS_CLAUSURA_2026 = OCTAVOS_CLAUSURA_2026;
 window.buildDefaultMatches = buildDefaultMatches;
