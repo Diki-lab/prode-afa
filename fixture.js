@@ -462,6 +462,20 @@ const OCTAVOS_CLAUSURA_2026 = Object.freeze([
   { home: 'River Plate', away: 'Lanús', date: '22/11/2026', time: '19:00' }
 ]);
 
+// Cruces y programación oficial de Cuartos de Final del Clausura 2026, confirmados
+// por la Liga Profesional (incluye el cambio de horario de Boca-Gimnasia y
+// Rosario Central-Barracas anunciado el 26/11). Se usan igual que en Octavos: el
+// cuadro de la app empareja ganadores en el orden en que quedaron en Octavos
+// (ganador 1 vs ganador 2, ganador 3 vs ganador 4...), que no es el cruce real que
+// aplica la Liga (ej.: River terminó enfrentando a Instituto, no al ganador de
+// Rosario Central-Gimnasia de Mendoza).
+const CUARTOS_CLAUSURA_2026 = Object.freeze([
+  { home: 'Instituto', away: 'River Plate', date: '28/11/2026', time: '22:00' },
+  { home: 'Vélez Sarsfield', away: 'Independiente', date: '28/11/2026', time: '20:00' },
+  { home: 'Rosario Central', away: 'Barracas Central', date: '29/11/2026', time: '17:00' },
+  { home: 'Boca Juniors', away: 'Gimnasia de La Plata', date: '29/11/2026', time: '20:30' }
+]);
+
 function buildKickoffFromDateAndTime(dateText, timeText) {
   const [day, month, year] = String(dateText || '').split('/').map(Number);
   const time = String(timeText || '').trim();
@@ -506,4 +520,5 @@ window.FIXTURE_APERTURA_2026 = FIXTURE_APERTURA_2026;
 window.FIXTURE_CLAUSURA_2026 = FIXTURE_CLAUSURA_2026;
 window.PROGRAMACION_CLAUSURA_2026 = PROGRAMACION_CLAUSURA_2026;
 window.OCTAVOS_CLAUSURA_2026 = OCTAVOS_CLAUSURA_2026;
+window.CUARTOS_CLAUSURA_2026 = CUARTOS_CLAUSURA_2026;
 window.buildDefaultMatches = buildDefaultMatches;
