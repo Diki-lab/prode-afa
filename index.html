@@ -5758,7 +5758,9 @@
       playerSelect.value = registeredUserProfiles.some(profile => profile.uid === currentPlayer) ? currentPlayer : '';
 
       const rounds = Array.from({ length: 16 }, (_, index) => `Fecha ${index + 1}`);
-      dateSelect.innerHTML = rounds.map(round => `<option value="${round}">${round}</option>`).join('');
+      rounds.push('4tos');
+      const roundLabels = { '4tos': 'Cuartos de Final' };
+      dateSelect.innerHTML = rounds.map(round => `<option value="${round}">${roundLabels[round] || round}</option>`).join('');
       dateSelect.value = rounds.includes(currentDate) ? currentDate : 'Fecha 1';
     }
 
