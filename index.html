@@ -34,6 +34,7 @@
 
     body.dark-theme {
       --primary: #3a86c8;
+      
       --primary-dark: #0b132b;
       --secondary: #58b7e8;
       --secondary-dark: #287cb0;
@@ -5758,8 +5759,8 @@
       playerSelect.value = registeredUserProfiles.some(profile => profile.uid === currentPlayer) ? currentPlayer : '';
 
       const rounds = Array.from({ length: 16 }, (_, index) => `Fecha ${index + 1}`);
-      rounds.push('4tos');
-      const roundLabels = { '4tos': 'Cuartos de Final' };
+      rounds.push('4tos', 'Semifinal');
+      const roundLabels = { '4tos': 'Cuartos de Final', 'Semifinal': 'Semifinales' };
       dateSelect.innerHTML = rounds.map(round => `<option value="${round}">${roundLabels[round] || round}</option>`).join('');
       dateSelect.value = rounds.includes(currentDate) ? currentDate : 'Fecha 1';
     }
@@ -6070,15 +6071,16 @@
         away: getPlayoffWinner(previous[index * 2 + 1]) || `Ganador ${pendingLabel} ${index * 2 + 2}`
       }));
 
-      let cuartos = createNextRound(octavos, 'cuartos', 'octavos');
-      if (Array.isArray(CUARTOS_CLAUSURA_2026) && CUARTOS_CLAUSURA_2026.length === 4) {
-        const octavosWinners = octavos.map(match => getPlayoffWinner(match));
-        const allOfficial = octavosWinners.every(Boolean) && CUARTOS_CLAUSURA_2026.every(({ home, away }) => octavosWinners.includes(home) && octavosWinners.includes(away));
-        if (allOfficial) {
-          cuartos = CUARTOS_CLAUSURA_2026.map(({ home, away }, index) => ({ stage: 'cuartos', index, id: PLAYOFF_MATCH_ID_BASE.cuartos + index, home, away }));
-        }
-      }
-      const semifinales = createNextRound(cuartos, 'semifinales', 'cuartos');
+      const applyOfficialBracket = (computed, previous, stage, officialList) => {
+        if (!Array.isArray(officialList) || officialList.length !== computed.length) return computed;
+        const winners = previous.map(match => getPlayoffWinner(match));
+        const allOfficial = winners.every(Boolean) && officialList.every(({ home, away }) => winners.includes(home) && winners.includes(away));
+        if (!allOfficial) return computed;
+        return officialList.map(({ home, away }, index) => ({ stage, index, id: PLAYOFF_MATCH_ID_BASE[stage] + index, home, away }));
+      };
+
+      const cuartos = applyOfficialBracket(createNextRound(octavos, 'cuartos', 'octavos'), octavos, 'cuartos', CUARTOS_CLAUSURA_2026);
+      const semifinales = applyOfficialBracket(createNextRound(cuartos, 'semifinales', 'cuartos'), cuartos, 'semifinales', SEMIFINALES_CLAUSURA_2026);
       const final = createNextRound(semifinales, 'final', 'semifinal');
       rounds.push({ stage: 'cuartos', matches: cuartos });
       rounds.push({ stage: 'semifinales', matches: semifinales });
@@ -6087,9 +6089,8 @@
         ...round,
         matches: round.matches.map(match => {
           const result = getPlayoffResult(match.stage, match.index, match.home, match.away);
-          const officialSeed = round.stage === 'octavos' ? OCTAVOS_CLAUSURA_2026[match.index]
-            : round.stage === 'cuartos' ? CUARTOS_CLAUSURA_2026[match.index]
-            : null;
+          const officialScheduleByStage = { octavos: OCTAVOS_CLAUSURA_2026, cuartos: CUARTOS_CLAUSURA_2026, semifinales: SEMIFINALES_CLAUSURA_2026 };
+          const officialSeed = officialScheduleByStage[round.stage]?.[match.index] || null;
           const hasOfficialSeed = officialSeed && officialSeed.home === match.home && officialSeed.away === match.away;
           const date = result.date || (hasOfficialSeed ? officialSeed.date : '') || '';
           const time = result.time || (hasOfficialSeed ? officialSeed.time : '') || '';

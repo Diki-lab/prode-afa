@@ -476,6 +476,15 @@ const CUARTOS_CLAUSURA_2026 = Object.freeze([
   { home: 'Boca Juniors', away: 'Gimnasia de La Plata', date: '29/11/2026', time: '20:30' }
 ]);
 
+// Programación oficial de Semifinales del Clausura 2026, confirmada por la Liga
+// Profesional el 01/12. A diferencia de Octavos y Cuartos, el cruce que arma la
+// app (ganador 1 vs ganador 2) coincidió esta vez con el cruce real, así que solo
+// hace falta la fecha/hora oficial.
+const SEMIFINALES_CLAUSURA_2026 = Object.freeze([
+  { home: 'River Plate', away: 'Independiente', date: '06/12/2026', time: '19:00' },
+  { home: 'Rosario Central', away: 'Boca Juniors', date: '06/12/2026', time: '22:00' }
+]);
+
 function buildKickoffFromDateAndTime(dateText, timeText) {
   const [day, month, year] = String(dateText || '').split('/').map(Number);
   const time = String(timeText || '').trim();
@@ -521,4 +530,5 @@ window.FIXTURE_CLAUSURA_2026 = FIXTURE_CLAUSURA_2026;
 window.PROGRAMACION_CLAUSURA_2026 = PROGRAMACION_CLAUSURA_2026;
 window.OCTAVOS_CLAUSURA_2026 = OCTAVOS_CLAUSURA_2026;
 window.CUARTOS_CLAUSURA_2026 = CUARTOS_CLAUSURA_2026;
+window.SEMIFINALES_CLAUSURA_2026 = SEMIFINALES_CLAUSURA_2026;
 window.buildDefaultMatches = buildDefaultMatches;
