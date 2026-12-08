@@ -485,6 +485,14 @@ const SEMIFINALES_CLAUSURA_2026 = Object.freeze([
   { home: 'Rosario Central', away: 'Boca Juniors', date: '06/12/2026', time: '22:00' }
 ]);
 
+// Programación oficial de la Final del Clausura 2026, confirmada por la Liga
+// Profesional tras las semifinales del 06/12 (River 6-1 Independiente, Rosario
+// Central 2-0 Boca). El cruce coincide con el que arma la app (ganador semi 1
+// vs ganador semi 2), así que solo hace falta la fecha/hora/sede oficial.
+const FINAL_CLAUSURA_2026 = Object.freeze([
+  { home: 'River Plate', away: 'Rosario Central', date: '12/12/2026', time: '19:00' }
+]);
+
 function buildKickoffFromDateAndTime(dateText, timeText) {
   const [day, month, year] = String(dateText || '').split('/').map(Number);
   const time = String(timeText || '').trim();
@@ -531,4 +539,5 @@ window.PROGRAMACION_CLAUSURA_2026 = PROGRAMACION_CLAUSURA_2026;
 window.OCTAVOS_CLAUSURA_2026 = OCTAVOS_CLAUSURA_2026;
 window.CUARTOS_CLAUSURA_2026 = CUARTOS_CLAUSURA_2026;
 window.SEMIFINALES_CLAUSURA_2026 = SEMIFINALES_CLAUSURA_2026;
+window.FINAL_CLAUSURA_2026 = FINAL_CLAUSURA_2026;
 window.buildDefaultMatches = buildDefaultMatches;

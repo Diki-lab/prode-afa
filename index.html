@@ -5759,8 +5759,8 @@
       playerSelect.value = registeredUserProfiles.some(profile => profile.uid === currentPlayer) ? currentPlayer : '';
 
       const rounds = Array.from({ length: 16 }, (_, index) => `Fecha ${index + 1}`);
-      rounds.push('4tos', 'Semifinal');
-      const roundLabels = { '4tos': 'Cuartos de Final', 'Semifinal': 'Semifinales' };
+      rounds.push('4tos', 'Semifinal', 'Final');
+      const roundLabels = { '4tos': 'Cuartos de Final', 'Semifinal': 'Semifinales', 'Final': 'Final' };
       dateSelect.innerHTML = rounds.map(round => `<option value="${round}">${roundLabels[round] || round}</option>`).join('');
       dateSelect.value = rounds.includes(currentDate) ? currentDate : 'Fecha 1';
     }
@@ -6081,7 +6081,7 @@
 
       const cuartos = applyOfficialBracket(createNextRound(octavos, 'cuartos', 'octavos'), octavos, 'cuartos', CUARTOS_CLAUSURA_2026);
       const semifinales = applyOfficialBracket(createNextRound(cuartos, 'semifinales', 'cuartos'), cuartos, 'semifinales', SEMIFINALES_CLAUSURA_2026);
-      const final = createNextRound(semifinales, 'final', 'semifinal');
+      const final = applyOfficialBracket(createNextRound(semifinales, 'final', 'semifinal'), semifinales, 'final', FINAL_CLAUSURA_2026);
       rounds.push({ stage: 'cuartos', matches: cuartos });
       rounds.push({ stage: 'semifinales', matches: semifinales });
       rounds.push({ stage: 'final', matches: final });
@@ -6089,7 +6089,7 @@
         ...round,
         matches: round.matches.map(match => {
           const result = getPlayoffResult(match.stage, match.index, match.home, match.away);
-          const officialScheduleByStage = { octavos: OCTAVOS_CLAUSURA_2026, cuartos: CUARTOS_CLAUSURA_2026, semifinales: SEMIFINALES_CLAUSURA_2026 };
+          const officialScheduleByStage = { octavos: OCTAVOS_CLAUSURA_2026, cuartos: CUARTOS_CLAUSURA_2026, semifinales: SEMIFINALES_CLAUSURA_2026, final: FINAL_CLAUSURA_2026 };
           const officialSeed = officialScheduleByStage[round.stage]?.[match.index] || null;
           const hasOfficialSeed = officialSeed && officialSeed.home === match.home && officialSeed.away === match.away;
           const date = result.date || (hasOfficialSeed ? officialSeed.date : '') || '';
